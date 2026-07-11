@@ -1,0 +1,14 @@
+pre-commit:
+  commands:
+    fix:
+      glob: "*.{js,ts,svelte,json,css,md}"
+      run: npx ultracite fix {staged_files}
+      stage_fixed: true
+    typecheck:
+      glob: "*.{js,ts,svelte}"
+      run: npm run check
+
+pre-push:
+  commands:
+    test:
+      run: npm run test
