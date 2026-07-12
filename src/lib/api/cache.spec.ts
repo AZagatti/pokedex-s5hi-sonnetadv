@@ -33,4 +33,17 @@ describe("cachedFetch", () => {
     ).rejects.toThrow();
     expect(fetchFn).toHaveBeenCalledTimes(1);
   });
+
+  it("dedupes concurrent in-flight requests for the same url", async () => {
+    const fetchFn = vi.fn().mockResolvedValue(jsonResponse({ value: 7 }));
+
+    const [first, second] = await Promise.all([
+      cachedFetch("https://example.test/concurrent", valueOf, fetchFn),
+      cachedFetch("https://example.test/concurrent", valueOf, fetchFn),
+    ]);
+
+    expect(first).toBe(7);
+    expect(second).toBe(7);
+    expect(fetchFn).toHaveBeenCalledTimes(1);
+  });
 });
