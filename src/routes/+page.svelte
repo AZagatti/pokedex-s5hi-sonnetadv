@@ -116,14 +116,18 @@
 		return list;
 	});
 
-	let sortedEntries = $state<PokedexEntry[]>([]);
+	// Synchronous (not $state+$effect) so the dex-sort default renders
+	// identically during prerendering and after hydration — no post-load
+	// layout shift. Only the stat-total sort genuinely needs async fetching.
+	const dexSortedEntries = $derived([...filteredEntries].toSorted((a, b) => a.id - b.id));
+	let statSortedEntries = $state<PokedexEntry[]>([]);
+	const sortedEntries = $derived(sortBy === 'stat-total' ? statSortedEntries : dexSortedEntries);
 
 	$effect(() => {
 		const list = filteredEntries;
 		const mode = sortBy;
 
-		if (mode === 'dex') {
-			sortedEntries = [...list].toSorted((a, b) => a.id - b.id);
+		if (mode !== 'stat-total') {
 			statSortLoading = false;
 			return;
 		}
@@ -142,7 +146,7 @@
 			if (cancelled) {
 				return;
 			}
-			sortedEntries = [...withStats].toSorted(
+			statSortedEntries = [...withStats].toSorted(
 				(a, b) => (statTotals[b.name] ?? 0) - (statTotals[a.name] ?? 0)
 			);
 			statSortLoading = false;
@@ -197,6 +201,8 @@
 	<title>Pokédex</title>
 </svelte:head>
 
+<h1 class="visually-hidden">Pokédex</h1>
+
 <FilterToolbar
 	bind:searchQuery
 	bind:selectedGeneration
@@ -240,6 +246,18 @@
 </section>
 
 <style>
+	.visually-hidden {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		padding: 0;
+		margin: -1px;
+		overflow: hidden;
+		clip: rect(0, 0, 0, 0);
+		white-space: nowrap;
+		border: 0;
+	}
+
 	.list-section {
 		max-width: 1200px;
 		margin: 0 auto;

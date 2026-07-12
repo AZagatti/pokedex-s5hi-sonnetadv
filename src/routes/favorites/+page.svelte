@@ -78,7 +78,7 @@
 		display: inline-block;
 		padding: 0.625rem 1.25rem;
 		border-radius: 999px;
-		background: var(--brand);
+		background: var(--brand-strong);
 		color: var(--brand-contrast);
 		text-decoration: none;
 		font-weight: 600;

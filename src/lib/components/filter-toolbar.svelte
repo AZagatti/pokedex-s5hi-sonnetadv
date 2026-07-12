@@ -188,7 +188,7 @@
 	}
 
 	.clear-button:hover {
-		color: var(--brand);
+		color: var(--brand-strong);
 		background: color-mix(in srgb, var(--brand) 10%, var(--surface));
 	}
 

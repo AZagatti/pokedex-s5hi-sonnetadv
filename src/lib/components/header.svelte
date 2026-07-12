@@ -118,7 +118,7 @@
 
 	nav a[aria-current='page'] {
 		background: color-mix(in srgb, var(--brand) 14%, transparent);
-		color: var(--brand);
+		color: var(--brand-strong);
 	}
 
 	.theme-toggle {

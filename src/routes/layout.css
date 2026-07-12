@@ -18,8 +18,8 @@
   --gray-2: #f4f4f5;
   --gray-3: #e4e4e7;
   --gray-4: #d4d4d8;
-  --gray-5: #a1a1aa;
-  --gray-6: #71717a;
+  --gray-5: #64646c;
+  --gray-6: #52525b;
   --gray-9: #3f3f46;
   --gray-11: #27272a;
   --gray-12: #18181b;
@@ -32,6 +32,7 @@
   --text-secondary: var(--gray-6);
   --text-tertiary: var(--gray-5);
   --brand: #ef4444;
+  --brand-strong: #b91c1c;
   --brand-contrast: #ffffff;
   --shadow-sm:
     0 1px 2px rgba(24, 24, 27, 0.06), 0 0 0 1px rgba(24, 24, 27, 0.04);
@@ -52,6 +53,7 @@
   --text-secondary: #a1a1aa;
   --text-tertiary: #71717a;
   --brand: #f87171;
+  --brand-strong: #fca5a5;
   --brand-contrast: #18181b;
   --shadow-sm:
     0 1px 2px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(255, 255, 255, 0.04);
@@ -113,28 +115,34 @@ a {
 }
 
 @keyframes shimmer {
-  0% {
-    background-position: -200% 0;
-  }
   100% {
-    background-position: 200% 0;
+    transform: translateX(100%);
   }
 }
 
 .skeleton {
-  background: linear-gradient(
-    90deg,
-    var(--skeleton-base) 25%,
-    var(--skeleton-shine) 37%,
-    var(--skeleton-base) 63%
-  );
-  background-size: 400% 100%;
-  animation: shimmer 1.4s ease infinite;
+  position: relative;
+  overflow: hidden;
+  background: var(--skeleton-base);
   border-radius: 0.75rem;
 }
 
+.skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--skeleton-shine),
+    transparent
+  );
+  animation: shimmer 1.4s ease infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .skeleton {
+  .skeleton::after {
     animation: none;
   }
 }

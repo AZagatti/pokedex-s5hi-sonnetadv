@@ -31,7 +31,7 @@
 </script>
 
 {#if src}
-	<button aria-label="Play {name}'s cry" class="cry-button" class:playing onclick={play} type="button">
+	<button aria-label="Play cry for {name}" class="cry-button" class:playing onclick={play} type="button">
 		<Volume2 aria-hidden="true" size={18} />
 		Play cry
 	</button>

@@ -26,7 +26,7 @@
 		<PokemonImage alt={toTitleCase(pokemon.name)} size={112} src={artwork} />
 	</div>
 	<p class="dex-number">{paddedId(pokemon.id)}</p>
-	<h3>{toTitleCase(pokemon.name)}</h3>
+	<h2>{toTitleCase(pokemon.name)}</h2>
 	<div class="types">
 		{#each pokemon.types as { type } (type.name)}
 			<TypeBadge size="sm" type={type.name} />
@@ -90,7 +90,7 @@
 		font-variant-numeric: tabular-nums;
 	}
 
-	h3 {
+	h2 {
 		margin: 0;
 		font-size: 1rem;
 		font-weight: 700;

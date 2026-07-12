@@ -304,7 +304,7 @@
 		margin-left: 0.5rem;
 		font-size: 0.6875rem;
 		font-weight: 700;
-		color: var(--brand);
+		color: var(--brand-strong);
 		background: color-mix(in srgb, var(--brand) 14%, transparent);
 		padding: 0.125rem 0.5rem;
 		border-radius: 999px;

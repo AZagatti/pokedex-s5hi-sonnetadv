@@ -85,7 +85,7 @@
 	}
 
 	.variant-button.active {
-		background: var(--brand);
+		background: var(--brand-strong);
 		color: var(--brand-contrast);
 	}
 </style>

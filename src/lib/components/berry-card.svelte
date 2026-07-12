@@ -16,7 +16,7 @@
 	<div class="art">
 		<PokemonImage alt={toTitleCase(berry.name)} size={64} src={sprite} />
 	</div>
-	<h3>{toTitleCase(berry.name)} Berry</h3>
+	<h2>{toTitleCase(berry.name)} Berry</h2>
 	<p class="firmness">{toTitleCase(berry.firmness.name)}</p>
 </a>
 
@@ -55,7 +55,7 @@
 		margin-bottom: 0.5rem;
 	}
 
-	h3 {
+	h2 {
 		margin: 0;
 		font-size: 0.9375rem;
 		font-weight: 700;
