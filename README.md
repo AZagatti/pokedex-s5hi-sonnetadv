@@ -18,6 +18,10 @@ A polished, animated Pokédex — browse, search, and favorite Pokémon and berr
 | --- | --- |
 | ![Berries list](docs/screenshots/berries-list.png) | ![List, light theme](docs/screenshots/list-light.png) |
 
+| Favorites | 404 page |
+| --- | --- |
+| ![Favorites](docs/screenshots/favorites.png) | ![404 page](docs/screenshots/error-404.png) |
+
 <details>
 <summary>Berry detail</summary>
 

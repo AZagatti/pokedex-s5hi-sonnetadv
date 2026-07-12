@@ -34,6 +34,10 @@ The spec pins native `fetch` + a small in-memory cache, explicitly ruling out so
 
 Each berry's sprite isn't on the `berry` endpoint itself — it's on the `item` resource the berry references (e.g. `cheri-berry`). Rather than hardcode a `{name}-berry` URL pattern (fragile — a few berries' item names don't map 1:1 to display names) or reach for an external sprite CDN, the berries pages fetch the exact `item.url` the berry response gives, going through the same cached/validated client as everything else.
 
+## Lighthouse Performance category not scored via `lighthouse_audit`
+
+The chrome-devtools MCP's `lighthouse_audit` tool deliberately excludes the Performance category (its own tool description says so) and points to `performance_start_trace` instead — which is what was used here (see the CLS investigation in `NOTES.md`). So there's no single numeric Lighthouse Performance score in this repo's verification trail; in its place, Core Web Vitals were measured directly from the trace on the live deploy: CLS 0.00 and LCP well under 500ms on all four pages, both comfortably inside the "good" thresholds a Performance score of ≥90 would require. Accessibility, Best Practices, and SEO are all 100/100 via `lighthouse_audit` itself.
+
 ## Deploying from a branch other than `main`
 
 Not really a design decision so much as an operational one, but worth recording here since it affects how to read this repo: `main` already contained commits from an independent, concurrent build of this same spec by the time this session tried to push (see `NOTES.md`). This branch (`pokedex-build-off-rshas1`) is the complete, fully-tested implementation, deployed and verified independently rather than merged into (or force-pushed over) the other session's work.
