@@ -1,0 +1,140 @@
+@import "tailwindcss";
+
+:root {
+  --ease-out-quad: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --ease-out-quint: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out-quad: cubic-bezier(0.455, 0.03, 0.515, 0.955);
+
+  --z-header: 100;
+  --z-dropdown: 200;
+  --z-toast: 300;
+
+  --border-hairline: 1px;
+  @media only screen and (min-resolution: 192dpi) {
+    --border-hairline: 0.5px;
+  }
+
+  --gray-1: #fafafa;
+  --gray-2: #f4f4f5;
+  --gray-3: #e4e4e7;
+  --gray-4: #d4d4d8;
+  --gray-5: #a1a1aa;
+  --gray-6: #71717a;
+  --gray-9: #3f3f46;
+  --gray-11: #27272a;
+  --gray-12: #18181b;
+
+  --surface: #ffffff;
+  --surface-raised: var(--gray-1);
+  --surface-sunken: var(--gray-2);
+  --border: rgba(24, 24, 27, 0.08);
+  --text-primary: var(--gray-12);
+  --text-secondary: var(--gray-6);
+  --text-tertiary: var(--gray-5);
+  --brand: #ef4444;
+  --brand-contrast: #ffffff;
+  --shadow-sm:
+    0 1px 2px rgba(24, 24, 27, 0.06), 0 0 0 1px rgba(24, 24, 27, 0.04);
+  --shadow-md:
+    0 4px 16px rgba(24, 24, 27, 0.1), 0 0 0 1px rgba(24, 24, 27, 0.04);
+  --shadow-lg:
+    0 12px 32px rgba(24, 24, 27, 0.16), 0 0 0 1px rgba(24, 24, 27, 0.05);
+  --skeleton-base: var(--gray-3);
+  --skeleton-shine: var(--gray-2);
+}
+
+[data-theme="dark"] {
+  --surface: #131316;
+  --surface-raised: #1c1c21;
+  --surface-sunken: #0c0c0e;
+  --border: rgba(255, 255, 255, 0.08);
+  --text-primary: #f4f4f5;
+  --text-secondary: #a1a1aa;
+  --text-tertiary: #71717a;
+  --brand: #f87171;
+  --brand-contrast: #18181b;
+  --shadow-sm:
+    0 1px 2px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(255, 255, 255, 0.04);
+  --shadow-md:
+    0 4px 16px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.05);
+  --shadow-lg:
+    0 16px 40px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.06);
+  --skeleton-base: #232328;
+  --skeleton-shine: #2c2c33;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: light dark;
+}
+
+body {
+  margin: 0;
+  background: var(--surface-sunken);
+  color: var(--text-primary);
+  font-family:
+    "Inter",
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  transition:
+    background-color 200ms ease,
+    color 200ms ease;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--brand) 30%, transparent);
+}
+
+a {
+  color: inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--skeleton-base) 25%,
+    var(--skeleton-shine) 37%,
+    var(--skeleton-base) 63%
+  );
+  background-size: 400% 100%;
+  animation: shimmer 1.4s ease infinite;
+  border-radius: 0.75rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton {
+    animation: none;
+  }
+}
